@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CotaFácil - Câmbio em Tempo Real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- POPUP DE LOGIN / CADASTRO -->
+  <div class="auth-overlay" id="popup">
+    <div class="auth-box">
+      <h1>CotaFácil</h1>
+
+      <!-- ABAS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Entrar</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Criar Conta</button>
+      </div>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <div id="form-login">
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="login-username" placeholder="Usuário ou e-mail">
+        </div>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="login-password" placeholder="Senha">
+        </div>
+        <button class="btn-auth primary" id="btn-login">Entrar na conta</button>
+        <p class="auth-hint">Não tem conta? <a href="#" onclick="switchTab('register')">Cadastre-se grátis</a></p>
+      </div>
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <div id="form-register" style="display:none">
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="reg-username" placeholder="Nome de usuário">
+        </div>
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input type="email" id="reg-email" placeholder="Seu e-mail">
+        </div>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="reg-password" placeholder="Criar senha">
+        </div>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="reg-confirm" placeholder="Confirmar senha">
+        </div>
+        <div class="terms-row">
+          <input type="checkbox" id="terms-check">
+          <label for="terms-check">Concordo com os <a href="#">termos de uso</a></label>
+        </div>
+        <button class="btn-auth primary" id="btn-register">Criar minha conta</button>
+        <p class="auth-hint">Já tem conta? <a href="#" onclick="switchTab('login')">Fazer login</a></p>
+      </div>
+
+      <p id="auth-msg" class="auth-msg"></p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <h1>CotaFácil</h1>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Moedas</a>
+      <a href="#">Histórico</a>
+      <a href="#">Notícias</a>
+    </nav>
+    <div class="header-user" id="header-user" style="display:none">
+      <span class="user-badge" id="user-badge"></span>
+      <span class="user-label" id="user-label"></span>
+      <button class="btn-logout" id="btn-logout" title="Sair da conta">
+        ⏻ Sair
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Mercado de Câmbio</h2>
+      <p>Acompanhe as principais moedas do mundo agora.</p>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- CARDS -->
+    <div class="grid-quotes">
+
+      <div class="quote-card">
+        <span class="flag">🇺🇸</span>
+        <h3>Dólar Comercial</h3>
+        <div class="price" id="usd-val">Carregando...</div>
+        <div class="status up">▲ Ao vivo</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="flag">🇪🇺</span>
+        <h3>Euro</h3>
+        <div class="price" id="eur-val">Carregando...</div>
+        <div class="status up">▲ Ao vivo</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="flag">🇬🇧</span>
+        <h3>Libra Esterlina</h3>
+        <div class="price" id="gbp-val">Carregando...</div>
+        <div class="status up">▲ Ao vivo</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="flag">₿</span>
+        <h3>Bitcoin (BRL)</h3>
+        <div class="price" id="btc-val">Carregando...</div>
+        <div class="status up">▲ Ao vivo</div>
+      </div>
+
+    </div>
+
+    <!-- CONVERSOR -->
+    <div class="converter-box">
+      <h3>Simulador de Conversão</h3>
+      <div class="form-grid">
+
+        <div class="input-group">
+          <label>Valor</label>
+          <input type="number" id="input-valor" placeholder="1.00" step="0.01">
+        </div>
+
+        <div class="input-group">
+          <label>De:</label>
+          <select id="select-de"></select>
+        </div>
+
+        <div class="input-group">
+          <label>Para:</label>
+          <select id="select-para"></select>
+        </div>
+
+        <div class="input-group">
+          <label>Resultado:</label>
+          <input type="text" id="resultado" placeholder="0.00" readonly>
+        </div>
+
+        <div class="input-group">
+          <button class="btn" id="btn-calcular">Calcular Agora</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div class="converter-box">
+      <h3>Histórico de Conversões</h3>
+      <ul id="listaConversoes">
+        <li class="empty-history">Nenhuma conversão realizada ainda.</li>
+      </ul>
+    </div>
+
+    <div class="info-footer">
+      <p id="data-atualizacao">Dados sincronizados em tempo real com o mercado financeiro.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 - CotaFácil Câmbio | Todos os direitos reservados
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
